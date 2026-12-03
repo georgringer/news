@@ -1,0 +1,33 @@
+14.1.3 - 3rd December 2026
+==========================
+
+.. contents::
+        :local:
+        :depth: 3
+
+Important changes
+-----------------
+
+
+All Changes
+-----------
+This is a list of all changes in this release: ::
+
+    2026-11-27 [BUGFIX] Respect workspaces in SimplePrevNextViewHelper (#2879) (Commit 876bb331 by Eric Harrer)
+    2026-11-27 [TASK] Use .Build/public instead of .Build/Web which was intended for the Flow Framework (#2867) (Commit 0070a8f5 by Simon Schaufelberger)
+    2026-11-26 [TASK] Update runs-on to ubuntu-26-04 (#2876) (Commit 546d961e by Tomas Norre Mikkelsen)
+    2026-11-25 [DOC] Explain why extending models need DI exclusion (Commit 964aecd8 by Stefan Froemken)
+    2026-11-25 [TASK] Pin PHP Rector to 2.8.5 (Commit 3284da61 by Tomas Norre Mikkelsen)
+    2026-11-24 [TASK] Update GitHub Action to actions/checkout@v7 (Commit be145394 by Tomas Norre Mikkelsen)
+    2026-11-24 [BUGFIX] Rebuild proxy class removed by cache flush (Commit 8e1d5fa0 by Stefan Froemken)
+    2026-11-21 [TASK] Update AGENTS.md (Commit 74a96176 by Tomas Norre Mikkelsen)
+    2026-11-21 [TASK] Fail only on deprecation inside EXT:news not its dependencies (Commit cce5e113 by Tomas Norre Mikkelsen)
+    2026-11-21 [TASK] Update PHPUnit and TYPO3 Testing Framework (Commit c5c527e0 by Tomas Norre Mikkelsen)
+    2026-11-20 [FEATURE] Add PHP 8.6 support (Commit 6fbe4828 by Tomas Norre Mikkelsen)
+    2026-11-21 [TASK] Pin TYPO3 Rector to 3.17.0 (Commit a8fdbd8d by Tomas Norre Mikkelsen)
+    2026-11-01 [DOC] Correct the scope of the mapper limit in routing (Commit bd0f039a by Georg Ringer)
+    2026-11-01 [DOC] Fix routing examples with defaults and requirements (Commit 4ec7da50 by Georg Ringer)
+    2026-10-16 [DOC] Add do and don't example for overlapping enhancers (Commit 67743290 by Georg Ringer)
+    2026-10-16 [DOC] Warn about overlapping routing enhancers (Commit 0979ae45 by Georg Ringer)
+
+This list has been created by using `git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short`.
