@@ -19,6 +19,7 @@ List of versions
    :titlesonly:
    :glob:
 
+   9-4-2
    9-4-1
    9-4-0
    9-3-1
