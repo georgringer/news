@@ -1,0 +1,34 @@
+.. include:: /Includes.rst.txt
+
+9.4.2 - 14th December 2026
+==========================
+
+.. only:: html
+
+   .. contents::
+        :local:
+        :depth: 3
+
+Important changes
+-----------------
+
+Security: News records restricted to frontend user groups
+
+News records which are restricted to frontend user groups could be exposed to
+visitors without access in several places outside of the regular list and
+detail views: the XML sitemap, the menu and breadcrumb data processor, the
+previous/next links, the language availability checks (hreflang and language
+menu) and the usage counters of categories and tags.
+
+These places respect the frontend user groups of a news record now. Please
+update.
+
+All Changes
+-----------
+This is a list of all changes in this release: ::
+
+   2026-12-14 [TASK] Add missing changelog of 9.4.1 (Commit c36a813d by Georg Ringer)
+   2026-12-14 [TASK] Make the CI runnable again (Commit c8a4f61e by Georg Ringer)
+   2026-12-14 [SECURITY] Apply frontend user group restrictions to news records (Commit 84ca48f0 by Georg Ringer)
+
+This list has been created by using `git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short`.

@@ -1,0 +1,18 @@
+.. include:: /Includes.rst.txt
+
+9.4.1 - 26th May 2026
+=====================
+
+.. only:: html
+
+   .. contents::
+        :local:
+        :depth: 3
+
+All Changes
+-----------
+This is a list of all changes in this release: ::
+
+   2026-05-26 [BUGFIX] Add missing quote (Commit 25d04e6d by Georg Ringer)
+
+This list has been created by using `git log $(git describe --tags --abbrev=0)..HEAD --abbrev-commit --pretty='%ad %s (Commit %h by %an)' --date=short`.
