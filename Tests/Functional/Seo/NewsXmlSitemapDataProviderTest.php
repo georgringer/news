@@ -51,6 +51,22 @@ class NewsXmlSitemapDataProviderTest extends FunctionalTestCase
         self::assertSame([2], $this->uidsForPage(['page' => 1]));
     }
 
+    #[Test]
+    public function recordsRestrictedToFrontendGroupAreNotListed(): void
+    {
+        $provider = new class ((new ServerRequest())->withQueryParams([]), 'news', []) extends NewsXmlSitemapDataProvider {
+            public function getRawItems(): array
+            {
+                return $this->items;
+            }
+        };
+
+        self::assertSame(
+            [1, 2],
+            array_map(static fn(array $item): int => (int)$item['data']['uid'], $provider->getRawItems())
+        );
+    }
+
     /**
      * @param array<string, mixed> $queryParams
      * @return int[] uids of the news records on the requested sitemap page
