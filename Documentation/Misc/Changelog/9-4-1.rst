@@ -1,9 +1,7 @@
 9.4.1 - 26th May 2026
 =====================
 
-.. only:: html
-
-   .. contents::
+.. contents::
         :local:
         :depth: 3
 
