@@ -87,6 +87,21 @@ class SimplePrevNextViewHelperTest extends FunctionalTestCase
     }
 
     /**
+     * @test
+     */
+    public function neighboursRestrictedToFrontendGroupAreSkipped(): void
+    {
+        GeneralUtility::makeInstance(ConnectionPool::class)
+            ->getConnectionForTable('tx_news_domain_model_news')
+            ->update('tx_news_domain_model_news', ['fe_group' => '5'], ['uid' => 102]);
+        $this->setDate(1396035186);
+
+        $actual = $this->mockedViewHelper->_call('getNeighbours', $this->news, '', 'datetime');
+
+        self::assertNotSame(102, (int)($actual['prev']['uid'] ?? 0));
+    }
+
+    /**
      * @param int $timestamp
      */
     protected function setDate($timestamp): void
