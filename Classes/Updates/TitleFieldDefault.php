@@ -42,11 +42,9 @@ final class TitleFieldDefault implements UpgradeWizardInterface
 
     public function getDescription(): string
     {
-        return <<<'EOD'
-            Set value to empty string where it's currently NULL to prevent errors
-            during database schema update.
-            See https://github.com/georgringer/news/issues/1334.
-            EOD;
+        return 'Set value to empty string where it\'s currently NULL to prevent errors' . "\n" .
+            'during database schema update.' . "\n" .
+            'See https://github.com/georgringer/news/issues/1334.';
     }
 
     public function executeUpdate(): bool
