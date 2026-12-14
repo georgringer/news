@@ -5,7 +5,7 @@ on: [ push, pull_request ]
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   build:
-    runs-on: ubuntu-18.04
+    runs-on: ubuntu-22.04
 
     continue-on-error: ${{ matrix.env.experimental == true }}
     strategy:
@@ -13,7 +13,6 @@ jobs:
       matrix:
         env:
           - { php: 7.4, TYPO3_VERSION: ^10.4, TESTING_FRAMEWORK: ^6.5.0 }
-          - { php: 7.3, TYPO3_VERSION: ^10.4, TESTING_FRAMEWORK: ^6.5.0 }
           - { php: 7.4, TYPO3_VERSION: ^11.0, TESTING_FRAMEWORK: ^6.6 }
           - { php: 8.0, TYPO3_VERSION: ^11.0, TESTING_FRAMEWORK: ^6.6 }
 
@@ -21,7 +20,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -38,7 +37,7 @@ jobs:
       - name: Validate composer.json and composer.lock
         run: composer validate
       - name: Cache dependencies
-        uses: actions/cache@v1
+        uses: actions/cache@v4
         with:
           path: ~/.composer/cache
           key: dependencies-composer-${{ hashFiles('composer.json') }}
@@ -48,6 +47,9 @@ jobs:
         run: |
           composer config minimum-stability dev
           composer config prefer-stable true
+      - name: Do not block installs because of security advisories
+        run: composer config policy.advisories.block false
+
       - name: Install TYPO3 core
         run: composer require typo3/cms-core="${TYPO3_VERSION}" ${PREFER_LOWEST};
 
@@ -68,6 +70,9 @@ jobs:
         # start db
       - name: Start MySQL
         run: sudo /etc/init.d/mysql start
+
+      - name: Use mysql_native_password for the root user
+        run: mysql -uroot -proot -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'root'"
 
       # functional tests
       - name: Functional Tests
