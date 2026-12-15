@@ -15,6 +15,9 @@ use GeorgRinger\News\ViewHelpers\SimplePrevNextViewHelper;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
+use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Context\LanguageAspect;
+use TYPO3\CMS\Core\Context\VisibilityAspect;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -80,6 +83,29 @@ class SimplePrevNextViewHelperTest extends FunctionalTestCase
             'prev' => $this->getRow(105),
         ];
         self::assertEquals($exp, $actual);
+    }
+
+    #[Test]
+    public function hiddenNeighbourCanBeLoadedInPreviewOnly(): void
+    {
+        $this->get(ConnectionPool::class)
+            ->getConnectionForTable('tx_news_domain_model_news')
+            ->update('tx_news_domain_model_news', ['hidden' => 1], ['uid' => 102]);
+        $this->setDate(1396035186);
+        $public = $this->mockedViewHelper->_call('getNeighbours', $this->news, '', 'datetime');
+        self::assertNotSame(102, (int)($public['prev']['uid'] ?? 0));
+
+        $this->get(Context::class)->setAspect('visibility', new VisibilityAspect(false, true));
+        $preview = $this->mockedViewHelper->_call('getNeighbours', $this->news, '', 'datetime');
+        self::assertSame(102, (int)$preview['prev']['uid']);
+        self::assertSame($preview['prev'], $this->mockedViewHelper->_call('getRawRecord', 102));
+    }
+
+    #[Test]
+    public function missingNeighbourIsSkippedBeforeLanguageOverlay(): void
+    {
+        $this->get(Context::class)->setAspect('language', new LanguageAspect(1, 1));
+        self::assertNull($this->mockedViewHelper->_call('getObject', 0));
     }
 
     #[Test]
