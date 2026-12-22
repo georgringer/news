@@ -87,6 +87,10 @@
     "extra": {
         "typo3/cms": {
             "app-dir": ".Build",
+            "Package": {
+                "providesPackages": {}
+            },
+            "version": "14.1.4",
             "extension-key": "news",
             "web-dir": ".Build/public"
         }

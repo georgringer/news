@@ -25,6 +25,7 @@ class QueryResultPaginatorTest extends FunctionalTestCase
 {
     protected NewsRepository $newsRepository;
 
+    protected array $coreExtensionsToLoad = ['install'];
     protected array $testExtensionsToLoad = ['typo3conf/ext/news'];
 
     protected function setUp(): void

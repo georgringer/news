@@ -19,7 +19,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 final class CountViewHelperTest extends FunctionalTestCase
 {
     protected array $testExtensionsToLoad = ['typo3conf/ext/news'];
-    protected array $coreExtensionsToLoad = ['fluid'];
+    protected array $coreExtensionsToLoad = ['fluid', 'install'];
 
     protected function setUp(): void
     {

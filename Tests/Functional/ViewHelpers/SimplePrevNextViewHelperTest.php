@@ -30,7 +30,7 @@ class SimplePrevNextViewHelperTest extends FunctionalTestCase
     protected $news;
 
     protected array $testExtensionsToLoad = ['typo3conf/ext/news'];
-    protected array $coreExtensionsToLoad = ['extbase', 'fluid'];
+    protected array $coreExtensionsToLoad = ['extbase', 'fluid', 'install'];
 
     public function setUp(): void
     {

@@ -4,6 +4,7 @@ use GeorgRinger\News\Backend\FormDataProvider\NewsRowInitializeNew;
 use GeorgRinger\News\Controller\CategoryController;
 use GeorgRinger\News\Controller\NewsController;
 use GeorgRinger\News\Controller\TagController;
+use GeorgRinger\News\Domain\Model\Dto\EmConfiguration;
 use GeorgRinger\News\Hooks\DataHandlerHook;
 use GeorgRinger\News\Routing\NewsCategoryMapper;
 use GeorgRinger\News\Routing\NewsTagMapper;
@@ -16,6 +17,7 @@ use TYPO3\CMS\Core\Cache\Backend\FileBackend;
 use TYPO3\CMS\Core\Cache\Frontend\PhpFrontend;
 use TYPO3\CMS\Core\Cache\Frontend\VariableFrontend;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Service\ExtensionService;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
@@ -206,6 +208,19 @@ $boot = static function (): void {
     $GLOBALS['TYPO3_CONF_VARS']['SYS']['routing']['aspects']['NewsTitle'] = NewsTitleMapper::class;
 
     $GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']['news'] = 'EXT:news/Resources/Public/Css/Backend/RecordList.css';
+
+    $configuration = GeneralUtility::makeInstance(EmConfiguration::class);
+
+    // Add tables to livesearch (e.g. "#news:fo" or "#newscat:fo")
+    $GLOBALS['TYPO3_CONF_VARS']['SYS']['livesearch']['news'] = 'tx_news_domain_model_news';
+    $GLOBALS['TYPO3_CONF_VARS']['SYS']['livesearch']['newstag'] = 'tx_news_domain_model_tag';
+
+    /* ===========================================================================
+        Default configuration
+    =========================================================================== */
+    $GLOBALS['TYPO3_CONF_VARS']['EXT']['news']['orderByCategory'] = 'uid,title,tstamp,sorting';
+    $GLOBALS['TYPO3_CONF_VARS']['EXT']['news']['orderByNews'] = 'tstamp,datetime,crdate,title' . ($configuration->getManualSorting() ? ',sorting' : '');
+    $GLOBALS['TYPO3_CONF_VARS']['EXT']['news']['orderByTag'] = 'tstamp,crdate,title';
 };
 
 $boot();

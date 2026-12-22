@@ -29,7 +29,7 @@ abstract class AbstractFrontendTestCase extends FunctionalTestCase
      * nur eingebunden, wenn FE/contentRenderingTemplates gesetzt ist - und das
      * macht fluid_styled_content.
      */
-    protected array $coreExtensionsToLoad = ['fluid', 'fluid_styled_content'];
+    protected array $coreExtensionsToLoad = ['fluid', 'fluid_styled_content', 'install'];
 
     /**
      * tx_news_pi1[news] und tx_news_pi1[overwriteDemand][...] sind nicht von der
