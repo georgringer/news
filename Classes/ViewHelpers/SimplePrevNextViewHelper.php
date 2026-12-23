@@ -122,9 +122,10 @@ class SimplePrevNextViewHelper extends AbstractViewHelper
      */
     protected function getObject($id)
     {
-        $record = null;
-
         $rawRecord = $this->getRawRecord($id);
+        if ($rawRecord === null) {
+            return null;
+        }
 
         $context = GeneralUtility::makeInstance(Context::class);
 
@@ -143,12 +144,8 @@ class SimplePrevNextViewHelper extends AbstractViewHelper
             }
         }
 
-        if (is_array($rawRecord)) {
-            $records = $this->dataMapper->map(News::class, [$rawRecord]);
-            $record = array_shift($records);
-        }
-
-        return $record;
+        $records = $this->dataMapper->map(News::class, [$rawRecord]);
+        return array_shift($records);
     }
 
     protected function getNeighbours(News $news, string $pidList, string $sortField): array
@@ -156,14 +153,8 @@ class SimplePrevNextViewHelper extends AbstractViewHelper
         $data = [];
         $pidList = empty($pidList) ? (string)$news->getPid() : $pidList;
 
-        $connection = GeneralUtility::makeInstance(ConnectionPool::class)
-            ->getConnectionForTable('tx_news_domain_model_news');
-
         foreach (['prev', 'next'] as $label) {
-            $queryBuilder = $connection->createQueryBuilder();
-            $queryBuilder->getRestrictions()
-                ->removeAll()
-                ->add(GeneralUtility::makeInstance(FrontendRestrictionContainer::class));
+            $queryBuilder = $this->getQueryBuilder();
 
             $extraWhere = [
                 $queryBuilder->expr()->neq('uid', $queryBuilder->createNamedParameter($news->getUid(), Connection::PARAM_INT)),
@@ -210,8 +201,13 @@ class SimplePrevNextViewHelper extends AbstractViewHelper
 
     protected function getQueryBuilder(): QueryBuilder
     {
-        return GeneralUtility::makeInstance(ConnectionPool::class)
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
             ->getQueryBuilderForTable('tx_news_domain_model_news');
+        $queryBuilder->getRestrictions()
+            ->removeAll()
+            ->add(GeneralUtility::makeInstance(FrontendRestrictionContainer::class));
+
+        return $queryBuilder;
     }
 
     protected function getRawRecord(int $id): ?array
@@ -224,6 +220,6 @@ class SimplePrevNextViewHelper extends AbstractViewHelper
                 $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($id, Connection::PARAM_INT))
             )
             ->setMaxResults(1)
-            ->executeQuery()->fetchAssociative();
+            ->executeQuery()->fetchAssociative() ?: null;
     }
 }
