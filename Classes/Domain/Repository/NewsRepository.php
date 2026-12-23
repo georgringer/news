@@ -75,20 +75,27 @@ class NewsRepository extends AbstractDemandedRepository
                 foreach ($subCategories as $subCategory) {
                     $subCategoryConstraint[] = $query->contains('categories', $subCategory);
                 }
-                if ($subCategoryConstraint) {
-                    $categoryConstraints[] = $query->logicalOr(...$subCategoryConstraint);
-                }
+                // A category without sub categories is used as is. logicalOr() extends a single
+                // constraint with an always-false "uid = 0", which keeps the DBMS from using
+                // the sub query as entry point.
+                $categoryConstraints[] = count($subCategoryConstraint) === 1
+                    ? $subCategoryConstraint[0]
+                    : $query->logicalOr(...$subCategoryConstraint);
             } else {
                 $categoryConstraints[] = $query->contains('categories', $category);
             }
         }
 
         if ($categoryConstraints) {
+            // A single constraint is used as is. logicalOr() and logicalAnd() extend a single
+            // constraint with an always-false "uid = 0" or an always-true "uid > 0", which
+            // keeps the DBMS from using the sub query as entry point.
+            $single = count($categoryConstraints) === 1 ? $categoryConstraints[0] : null;
             $constraint = match (strtolower($conjunction)) {
-                'or' => $query->logicalOr(...$categoryConstraints),
-                'notor' => $query->logicalNot($query->logicalOr(...$categoryConstraints)),
-                'notand' => $query->logicalNot($query->logicalAnd(...$categoryConstraints)),
-                default => $query->logicalAnd(...$categoryConstraints),
+                'or' => $single ?? $query->logicalOr(...$categoryConstraints),
+                'notor' => $query->logicalNot($single ?? $query->logicalOr(...$categoryConstraints)),
+                'notand' => $query->logicalNot($single ?? $query->logicalAnd(...$categoryConstraints)),
+                default => $single ?? $query->logicalAnd(...$categoryConstraints),
             };
         }
 
