@@ -32,7 +32,7 @@ class NewsRepositoryTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = ['typo3conf/ext/news'];
 
-    protected array $coreExtensionsToLoad = ['fluid'];
+    protected array $coreExtensionsToLoad = ['fluid', 'install'];
 
     public function setUp(): void
     {

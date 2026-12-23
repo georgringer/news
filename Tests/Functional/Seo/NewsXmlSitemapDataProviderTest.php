@@ -24,7 +24,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 #[IgnoreDeprecations]
 class NewsXmlSitemapDataProviderTest extends FunctionalTestCase
 {
-    protected array $coreExtensionsToLoad = ['seo'];
+    protected array $coreExtensionsToLoad = ['seo', 'install'];
     protected array $testExtensionsToLoad = ['typo3conf/ext/news'];
 
     protected function setUp(): void

@@ -72,7 +72,7 @@ class AddNewsToMenuProcessor implements DataProcessorInterface
             'title' => $newsRecord['title'],
             'active' => 1,
             'current' => 1,
-            'link' => GeneralUtility::getIndpEnv('TYPO3_REQUEST_URL'),
+            'link' => $GLOBALS['TYPO3_REQUEST']->getAttribute('normalizedParams')->getRequestUrl(),
             'isNews' => true,
         ];
     }

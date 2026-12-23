@@ -18,6 +18,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 final class NewsAvailabilityTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = ['install'];
     protected array $testExtensionsToLoad = ['typo3conf/ext/news'];
 
     protected function setUp(): void

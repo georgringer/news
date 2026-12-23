@@ -26,6 +26,7 @@ class CategoryRepositoryTest extends FunctionalTestCase
     /** @var  CategoryRepository */
     protected $categoryRepository;
 
+    protected array $coreExtensionsToLoad = ['install'];
     protected array $testExtensionsToLoad = ['typo3conf/ext/news'];
 
     public function setUp(): void

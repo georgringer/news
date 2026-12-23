@@ -14,6 +14,7 @@ namespace GeorgRinger\News\Tests\Functional\DataProcessing;
 use GeorgRinger\News\DataProcessing\AddNewsToMenuProcessor;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Routing\PageArguments;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
@@ -21,6 +22,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 final class AddNewsToMenuProcessorTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = ['install'];
     protected array $testExtensionsToLoad = ['typo3conf/ext/news'];
 
     protected function setUp(): void
@@ -43,6 +45,11 @@ final class AddNewsToMenuProcessorTest extends FunctionalTestCase
     {
         $arguments = ['tx_news_pi1' => ['news' => $newsUid]];
         $GLOBALS['TYPO3_REQUEST'] = (new ServerRequest())
+            ->withAttribute('normalizedParams', NormalizedParams::createFromServerParams([
+                'HTTPS' => 'on',
+                'HTTP_HOST' => 'example.org',
+                'REQUEST_URI' => '/news/detail?news=' . $newsUid,
+            ]))
             ->withAttribute('routing', new PageArguments(1, '0', $arguments));
 
         $result = $this->get(AddNewsToMenuProcessor::class)->process(
@@ -53,5 +60,8 @@ final class AddNewsToMenuProcessorTest extends FunctionalTestCase
         );
 
         self::assertCount($expectedItems, $result['menu']);
+        if ($expectedItems === 1) {
+            self::assertSame('https://example.org/news/detail?news=1', $result['menu'][0]['link']);
+        }
     }
 }

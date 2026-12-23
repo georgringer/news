@@ -14,7 +14,7 @@
     file is located next to this .xml as FunctionalTestsBootstrap.php
 -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.1/phpunit.xsd"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
          backupGlobals="true"
          beStrictAboutTestsThatDoNotTestAnything="false"
          bootstrap="FunctionalTestsBootstrap.php"
@@ -44,11 +44,8 @@
         <ini name="display_errors" value="1"/>
         <env name="TYPO3_CONTEXT" value="Testing"/>
     </php>
-	<!--
-		Added to only fail if deprecation inside the EXT:news and not within
-		it's sub-dependencies.
-	-->
-	<source restrictDeprecations="true">
+	<!-- Report deprecations in news and its direct calls, excluding those internal to dependencies. -->
+	<source ignoreIndirectDeprecations="true">
 		<include>
 			<directory>../../Classes</directory>
 		</include>

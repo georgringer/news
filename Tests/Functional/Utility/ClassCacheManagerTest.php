@@ -12,7 +12,6 @@ declare(strict_types=1);
 namespace GeorgRinger\News\Tests\Functional\Utility;
 
 use GeorgRinger\News\Utility\ClassCacheManager;
-use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Cache\Frontend\PhpFrontend;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -22,11 +21,9 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  * extension registered for it. Two extensions registering *different* classes must
  * not bleed into each other.
  */
-// Bootstrapping EXT:news itself triggers core v14 deprecations (ext_tables.php,
-// addPiFlexFormValue), unrelated to the proxy class generator under test.
-#[IgnoreDeprecations]
 class ClassCacheManagerTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = ['install'];
     protected array $testExtensionsToLoad = [
         'typo3conf/ext/news',
         'typo3conf/ext/news/Tests/Functional/Fixtures/Extensions/news_extend_news',

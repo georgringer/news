@@ -22,6 +22,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 #[IgnoreDeprecations]
 class CategoryServiceTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = ['install'];
     protected array $testExtensionsToLoad = ['typo3conf/ext/news'];
 
     public function setUp(): void

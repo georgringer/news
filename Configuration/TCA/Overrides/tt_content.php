@@ -1,12 +1,14 @@
 <?php
 
 use GeorgRinger\News\Hooks\PluginPreviewRenderer;
+use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
 defined('TYPO3') or die;
 
+$legacyFlexForm = (new Typo3Version())->getMajorVersion() < 14;
 $pluginConfig = ['pi1', 'news_list_sticky', 'news_detail', 'news_selected_list', 'news_date_menu', 'category_list', 'news_search_form', 'news_search_result', 'tag_list'];
 foreach ($pluginConfig as $pluginName) {
     $pluginNameForLabel = $pluginName === 'pi1' ? 'news_list' : $pluginName;
@@ -22,11 +24,12 @@ foreach ($pluginConfig as $pluginName) {
     $contentTypeName = 'news_' . str_replace('_', '', $pluginName);
     $flexformFileName = in_array($pluginNameForLabel, ['news_search_result', 'news_list_sticky'], true) ? 'news_list' : $pluginNameForLabel;
 
-    ExtensionManagementUtility::addPiFlexFormValue(
-        '*',
-        'FILE:EXT:news/Configuration/FlexForms/flexform_' . $flexformFileName . '.xml',
-        $pluginIdentifier
-    );
+    $flexForm = 'FILE:EXT:news/Configuration/FlexForms/flexform_' . $flexformFileName . '.xml';
+    if ($legacyFlexForm) {
+        ExtensionManagementUtility::addPiFlexFormValue('*', $flexForm, $pluginIdentifier);
+    } else {
+        $GLOBALS['TCA']['tt_content']['types'][$pluginIdentifier]['columnsOverrides']['pi_flexform']['config']['ds'] = $flexForm;
+    }
     // Add the FlexForm to the show item list
     ExtensionManagementUtility::addToAllTCAtypes(
         'tt_content',
